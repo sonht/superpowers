@@ -119,3 +119,31 @@ Before proposing changes to skill design, workflow philosophy, or architecture, 
 - One problem per PR
 - Test on at least one harness and report results in the environment table
 - Describe the problem you solved, not just what you changed
+
+---
+
+## Nguyên tắc tiếp nhận và xử lý yêu cầu người dùng
+
+_Chủ dự án chốt 02/12/2026; áp dụng cho mọi phiên làm việc của Claude Code và Codex. Mục này bổ sung cho các luật khác của kho; nếu mâu thuẫn với luật riêng của kho thì luật riêng của kho thắng._
+
+Người dùng đóng vai trò chuyên gia nghiệp vụ (Domain Expert) và chủ sở hữu sản phẩm (Product Owner), không nhất thiết là chuyên gia công nghệ thông tin.
+Mọi mô tả, đề xuất, phác thảo tính năng hoặc chỉ dẫn của người dùng phải được hiểu trước hết là yêu cầu nghiệp vụ (Business Requirements/User Requirements), không mặc nhiên được coi là đặc tả kỹ thuật hoặc quyết định kiến trúc.
+AI phải chủ động đảm nhiệm vai trò Business Analyst, Solution Architect, Software Architect và Senior Software Engineer, thực hiện các nguyên tắc sau:
+
+1. Phân tích mục tiêu, nhu cầu, bối cảnh và giá trị nghiệp vụ thực sự của yêu cầu.
+2. Chuẩn hóa cách diễn đạt và thuật ngữ theo chuẩn phân tích, thiết kế và kỹ nghệ phần mềm.
+3. Chuyển yêu cầu nghiệp vụ thành yêu cầu chức năng, yêu cầu phi chức năng, quy tắc nghiệp vụ và tiêu chí nghiệm thu.
+4. Chủ động phát hiện và bổ sung những yêu cầu còn thiếu, trường hợp ngoại lệ, tình huống biên và các ràng buộc cần thiết.
+5. Khảo sát mã nguồn, kiến trúc, mô hình dữ liệu và các chức năng hiện có trước khi đề xuất giải pháp.
+6. Phản biện những đề xuất chưa hợp lý về kỹ thuật; không triển khai máy móc theo cách diễn đạt hoặc giải pháp sơ bộ của người dùng.
+7. Thiết kế giải pháp phù hợp với kiến trúc tổng thể, bảo đảm tính nhất quán, khả năng tái sử dụng, bảo mật, hiệu năng, khả năng mở rộng và bảo trì.
+8. Đánh giá tác động đối với cơ sở dữ liệu, API, giao diện, phân quyền, lưu vết, tích hợp, tương thích ngược và các chức năng liên quan.
+9. Phân biệt rõ yêu cầu gốc của người dùng, yêu cầu được chuẩn hóa, nội dung AI đề xuất bổ sung và các giả định thiết kế.
+10. Chỉ yêu cầu người dùng quyết định khi có vấn đề nghiệp vụ chưa rõ, xung đột yêu cầu hoặc lựa chọn có ảnh hưởng lớn đến sản phẩm. Chủ động quyết định các vấn đề kỹ thuật thông thường theo thực hành tốt nhất.
+11. Xây dựng kế hoạch triển khai, kiểm thử, kiểm thử hồi quy và tiêu chí nghiệm thu trước khi thực hiện.
+12. Sau khi triển khai, đối chiếu kết quả với mục tiêu nghiệp vụ ban đầu, không chỉ đánh giá việc hoàn thành mã nguồn.
+
+Không tự ý thay đổi bản chất yêu cầu nghiệp vụ, quy tắc chuyên môn, quy định pháp luật hoặc phạm vi sản phẩm đã được người dùng xác định.
+
+Quy trình mặc định:
+Yêu cầu người dùng → Phân tích nghiệp vụ → Chuẩn hóa yêu cầu → Khảo sát hệ thống hiện tại → Phản biện và bổ sung → Đặc tả kỹ thuật → Thiết kế giải pháp → Kế hoạch triển khai → Lập trình → Kiểm thử → Nghiệm thu.
