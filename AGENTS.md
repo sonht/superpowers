@@ -160,3 +160,12 @@ Yêu cầu người dùng → Phân tích nghiệp vụ → Chuẩn hóa yêu c�
 - **Thực thi merge (môi trường phiên từ xa, 04/12/2026):** PR do agent mở là **draft**, mà draft không merge được, nên rời draft trước: `gh api -X POST repos/sonht/superpowers/pulls/<n>/ccr/ready_for_review`. Lệnh `gh pr ...` bị môi trường từ chối, chỉ dùng `gh api`. Bật auto-merge: `gh api -X PUT repos/sonht/superpowers/pulls/<n>/ccr/auto_merge -f merge_method=squash` (kho phải bật *Allow auto-merge*). Kho không có check bắt buộc thì GitHub báo trạng thái «clean»: merge thẳng bằng `gh api -X PUT repos/sonht/superpowers/pulls/<n>/merge -f merge_method=squash -f sha=<head>`. (Kho này ignore `.claude/` nên quyền không khai ở settings; dùng cấu hình quyền cấp người dùng.)
 - **Thứ tự ưu tiên:** mục này **thay** mọi câu cũ trong kho đòi «chờ chủ dự án duyệt/nói gộp mới merge» hoặc «agent không tự merge» (mục «Rà soát PR», `CONTRIBUTING.md`). Các điều kiện kỹ thuật khác của những tài liệu đó (CI, review, security, đánh giá tác động + rollback bằng chữ cho PR nhạy cảm) vẫn giữ.
 - **Một yêu cầu = tối đa MỘT PR (chủ dự án chốt 04/12/2026, sau sự cố 6 PR trùng #1195–#1200 ở msa-report: nhiều luồng cùng nhận một yêu cầu, không luồng nào tra PR đang mở).** Trước khi làm bất kỳ yêu cầu nào, kiểm tra mã nguồn, lịch sử commit (`git log origin/main -i --grep`), Issue và PR hiện có (đang mở và đã gộp/đóng: `gh api "repos/sonht/superpowers/pulls?state=all&per_page=50"`; tìm cả từ đồng nghĩa gộp/merge, quy tắc/luật). Đã có PR cùng nội dung thì đẩy thêm vào PR đó, không mở PR mới; yêu cầu đã được thực hiện thì xác minh kết quả và báo cáo, không tạo PR mới. Thấy PR trùng thì đóng bản thừa kèm bình luận trỏ tới bản giữ lại. Cấm tái diễn.
+
+## Quy ước tự động của fork này (KCB, 19/12/2026)
+
+Fork công cụ của chủ sở hữu, không phải mã upstream. Áp dụng cho PR trong **fork này**; PR/đồng bộ gửi ngược upstream KHÔNG thuộc quy ước này (luật của upstream thắng, không tự gửi, không tự đồng bộ).
+
+- Xong việc thì mở PR, rời Draft ngay, chạy bộ kiểm của kho (lint/build/test), tự sửa lỗi rồi kiểm lại, tự merge (squash) khi bộ kiểm đạt trên đúng HEAD. Không giữ Draft mặc định, không xin duyệt từng PR.
+- Chỉ dừng khi có rủi ro nghiêm trọng (lộ bí mật, thao tác không hoàn tác), việc thực sự cần chủ sở hữu quyết, hoặc chỉ đạo trực tiếp.
+- Merge không đồng nghĩa deploy hay kích hoạt: không bật tính năng, workflow hay kết nối ngoài khi chưa có chỉ đạo.
+- Kho công khai: không đưa hồ sơ khảo sát nội bộ, phát hiện kiểm toán/lỗ hổng, bí mật hay dữ liệu người bệnh vào PR, kể cả Draft.
